@@ -22,11 +22,8 @@ jobs:
       - name: Install SVGO
         run: npm install -g svgo
       - name: Optimize SVGs
-        run: |
-          # Run SVGO optimization multiple times to ensure all optimizations are applied.
-          for i in {1..5}; do
-            svgo ./svgs
-          done
+        # --multipass: Pass over SVGs multiple times to ensure all optimizations are applied
+        run: svgo --multipass ./svgs
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
